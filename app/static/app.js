@@ -14,6 +14,15 @@ function element(tag, className, content) {
   return node;
 }
 
+function detailSection(title, entries) {
+  const section = element('section', 'detail-section');
+  section.append(element('h4', '', title));
+  const list = element('ul', '');
+  entries.forEach(entry => list.append(element('li', '', entry)));
+  section.append(list);
+  return section;
+}
+
 function card(planet, index) {
   const article = element('article', 'planet-card');
   const art = element('div', `card-art ${planet.color}`);
@@ -24,6 +33,27 @@ function card(planet, index) {
   const top = element('div', 'card-topline');
   top.append(element('h3', '', planet.name), element('span', '', '✦'));
   body.append(top, element('p', 'card-region', regions[planet.region]), element('p', '', planet.description));
+
+  const details = element('div', 'planet-details');
+  details.append(
+    detailSection('Климат', [planet.climate]),
+    detailSection('Исторические битвы', planet.battles),
+    detailSection('Города и объекты', planet.cities),
+    detailSection('Фауна', planet.fauna)
+  );
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'details-toggle';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.textContent = 'Изучить планету +';
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    details.hidden = expanded;
+    toggle.textContent = expanded ? 'Изучить планету +' : 'Свернуть описание −';
+  });
+  details.hidden = true;
+  body.append(toggle, details);
   article.append(art, body);
   return article;
 }

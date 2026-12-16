@@ -782,3 +782,43 @@ select {
 
 
 }
+
+
+/* Expandable planet encyclopedia */
+.planet-details {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.planet-details[hidden] { display: none; }
+.details-toggle {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px 14px;
+  border: 1px solid #75633f;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s;
+}
+.details-toggle:hover { background: #efc76b12; }
+.details-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.detail-section + .detail-section { margin-top: 14px; }
+.detail-section h4 {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.detail-section ul {
+  margin: 0;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.detail-section li + li { margin-top: 4px; }
